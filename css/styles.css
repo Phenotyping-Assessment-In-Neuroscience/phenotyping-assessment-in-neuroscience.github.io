@@ -1,15 +1,17 @@
 /* ============================================
-   PAIN Lab Website Styles
+   PAIN Lab Website Styles - Neuroscience Theme
    ============================================ */
 
 /* CSS Variables */
 :root {
-    --color-primary: #0077B6;
-    --color-primary-dark: #005f92;
-    --color-secondary: #00B4D8;
-    --color-accent: #90E0EF;
-    --color-warm: #F77F00;
-    --color-warm-light: #FCBF49;
+    --color-primary: #6B5B95;
+    --color-primary-dark: #524578;
+    --color-secondary: #00CED1;
+    --color-accent: #88D8B0;
+    --color-purple-deep: #1a1035;
+    --color-purple-mid: #2d1f4e;
+    --color-teal: #008B8B;
+    --color-teal-light: #20B2AA;
     --color-dark: #1a1a2e;
     --color-text: #333;
     --color-text-light: #666;
@@ -146,7 +148,7 @@ img {
 .navbar.scrolled .nav-link:hover,
 .navbar.scrolled .nav-link.active {
     color: var(--color-primary);
-    background: rgba(0, 119, 182, 0.1);
+    background: rgba(107, 91, 149, 0.1);
 }
 
 .nav-toggle {
@@ -171,7 +173,7 @@ img {
 }
 
 /* ============================================
-   Hero Section
+   Hero Section - Neural Network Theme
    ============================================ */
 .hero {
     position: relative;
@@ -180,7 +182,7 @@ img {
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    background: linear-gradient(135deg, #1a535c 0%, #4ecdc4 50%, #44a08d 100%);
+    background: linear-gradient(135deg, var(--color-purple-deep) 0%, var(--color-purple-mid) 50%, #0d3d3d 100%);
 }
 
 .hero-bg {
@@ -192,97 +194,166 @@ img {
     overflow: hidden;
 }
 
-.circle {
+/* Neural network canvas */
+#neural-canvas {
     position: absolute;
-    border-radius: 50%;
-    opacity: 0.6;
-    animation: float 20s infinite ease-in-out;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
 }
 
-.circle-1 {
-    width: 400px;
-    height: 400px;
-    background: rgba(247, 127, 0, 0.5);
-    top: -100px;
-    left: -100px;
+/* Floating neuron nodes */
+.neuron {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(0, 206, 209, 0.6));
+    box-shadow: 0 0 20px rgba(0, 206, 209, 0.6), 0 0 40px rgba(107, 91, 149, 0.4), 0 0 60px rgba(0, 206, 209, 0.2);
+    animation: pulse 4s infinite ease-in-out;
+}
+
+.neuron::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 35%;
+    height: 35%;
+    background: rgba(255,255,255,0.8);
+    border-radius: 50%;
+}
+
+.neuron-1 { width: 18px; height: 18px; top: 12%; left: 8%; animation-delay: 0s; }
+.neuron-2 { width: 14px; height: 14px; top: 22%; left: 22%; animation-delay: -0.8s; }
+.neuron-3 { width: 22px; height: 22px; top: 8%; right: 18%; animation-delay: -1.6s; }
+.neuron-4 { width: 16px; height: 16px; top: 35%; right: 8%; animation-delay: -0.4s; }
+.neuron-5 { width: 20px; height: 20px; bottom: 28%; left: 12%; animation-delay: -1.2s; }
+.neuron-6 { width: 12px; height: 12px; bottom: 18%; left: 32%; animation-delay: -2.4s; }
+.neuron-7 { width: 18px; height: 18px; bottom: 22%; right: 22%; animation-delay: -2s; }
+.neuron-8 { width: 14px; height: 14px; top: 48%; left: 42%; animation-delay: -1.4s; }
+.neuron-9 { width: 16px; height: 16px; top: 32%; left: 58%; animation-delay: -0.6s; }
+.neuron-10 { width: 20px; height: 20px; bottom: 38%; right: 12%; animation-delay: -2.8s; }
+.neuron-11 { width: 15px; height: 15px; top: 18%; left: 45%; animation-delay: -1.8s; }
+.neuron-12 { width: 17px; height: 17px; bottom: 45%; left: 25%; animation-delay: -3.2s; }
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.7;
+        box-shadow: 0 0 20px rgba(0, 206, 209, 0.5), 0 0 40px rgba(107, 91, 149, 0.3);
+    }
+    50% {
+        transform: scale(1.4);
+        opacity: 1;
+        box-shadow: 0 0 35px rgba(0, 206, 209, 0.8), 0 0 70px rgba(136, 216, 176, 0.5);
+    }
+}
+
+/* Synapse connections - animated lines */
+.synapse {
+    position: absolute;
+    height: 1px;
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(0, 206, 209, 0.1) 10%,
+        rgba(0, 206, 209, 0.6) 50%,
+        rgba(0, 206, 209, 0.1) 90%,
+        transparent 100%);
+    transform-origin: left center;
+    animation: synapse-fire 3s infinite ease-in-out;
+}
+
+.synapse-1 { width: 180px; top: 15%; left: 10%; transform: rotate(30deg); animation-delay: 0s; }
+.synapse-2 { width: 140px; top: 25%; left: 24%; transform: rotate(-20deg); animation-delay: -0.8s; }
+.synapse-3 { width: 200px; top: 12%; right: 22%; transform: rotate(155deg); animation-delay: -0.4s; }
+.synapse-4 { width: 120px; top: 40%; right: 10%; transform: rotate(-50deg); animation-delay: -1.6s; }
+.synapse-5 { width: 160px; bottom: 30%; left: 15%; transform: rotate(15deg); animation-delay: -1.2s; }
+.synapse-6 { width: 190px; top: 35%; left: 45%; transform: rotate(-35deg); animation-delay: -2s; }
+.synapse-7 { width: 130px; bottom: 25%; right: 25%; transform: rotate(40deg); animation-delay: -2.4s; }
+.synapse-8 { width: 170px; top: 20%; left: 48%; transform: rotate(-10deg); animation-delay: -1.5s; }
+.synapse-9 { width: 150px; bottom: 42%; left: 28%; transform: rotate(25deg); animation-delay: -2.8s; }
+
+@keyframes synapse-fire {
+    0%, 100% {
+        opacity: 0.2;
+    }
+    15% {
+        opacity: 0.2;
+    }
+    30% {
+        opacity: 1;
+        filter: drop-shadow(0 0 8px rgba(0, 206, 209, 0.8));
+    }
+    45% {
+        opacity: 0.3;
+    }
+    60% {
+        opacity: 0.2;
+    }
+}
+
+/* Ambient glow effects */
+.glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.3;
+    animation: glow-drift 20s infinite ease-in-out;
+}
+
+.glow-1 {
+    width: 500px;
+    height: 500px;
+    background: var(--color-secondary);
+    top: -150px;
+    left: -150px;
     animation-delay: 0s;
 }
 
-.circle-2 {
-    width: 300px;
-    height: 300px;
-    background: rgba(0, 180, 216, 0.5);
-    top: 20%;
-    right: 10%;
-    animation-delay: -5s;
-}
-
-.circle-3 {
-    width: 250px;
-    height: 250px;
-    background: rgba(144, 224, 239, 0.5);
-    bottom: 10%;
-    left: 15%;
-    animation-delay: -10s;
-}
-
-.circle-4 {
-    width: 350px;
-    height: 350px;
-    background: rgba(252, 191, 73, 0.4);
-    bottom: -50px;
-    right: -50px;
-    animation-delay: -15s;
-}
-
-.circle-5 {
-    width: 200px;
-    height: 200px;
-    background: rgba(0, 119, 182, 0.5);
-    top: 50%;
-    left: 5%;
-    animation-delay: -3s;
-}
-
-.circle-6 {
-    width: 280px;
-    height: 280px;
-    background: rgba(78, 205, 196, 0.4);
-    top: 10%;
-    left: 40%;
-    animation-delay: -8s;
-}
-
-.circle-7 {
-    width: 180px;
-    height: 180px;
-    background: rgba(247, 127, 0, 0.4);
-    bottom: 30%;
-    right: 25%;
-    animation-delay: -12s;
-}
-
-.circle-8 {
-    width: 320px;
-    height: 320px;
-    background: rgba(68, 160, 141, 0.4);
-    top: 60%;
-    right: -80px;
+.glow-2 {
+    width: 450px;
+    height: 450px;
+    background: var(--color-primary);
+    bottom: -100px;
+    right: -100px;
     animation-delay: -7s;
 }
 
-@keyframes float {
+.glow-3 {
+    width: 350px;
+    height: 350px;
+    background: var(--color-accent);
+    top: 40%;
+    left: 30%;
+    animation-delay: -14s;
+}
+
+.glow-4 {
+    width: 300px;
+    height: 300px;
+    background: #00CED1;
+    top: 20%;
+    right: 20%;
+    animation-delay: -10s;
+}
+
+@keyframes glow-drift {
     0%, 100% {
         transform: translate(0, 0) scale(1);
+        opacity: 0.25;
     }
     25% {
-        transform: translate(30px, -30px) scale(1.05);
+        transform: translate(40px, -30px) scale(1.1);
+        opacity: 0.4;
     }
     50% {
-        transform: translate(-20px, 20px) scale(0.95);
+        transform: translate(-30px, 40px) scale(0.9);
+        opacity: 0.3;
     }
     75% {
-        transform: translate(-30px, -20px) scale(1.02);
+        transform: translate(-40px, -20px) scale(1.05);
+        opacity: 0.35;
     }
 }
 
@@ -300,7 +371,7 @@ img {
     font-weight: 400;
     letter-spacing: 2px;
     margin-bottom: 16px;
-    text-shadow: 2px 4px 20px rgba(0,0,0,0.2);
+    text-shadow: 0 0 40px rgba(0, 206, 209, 0.3), 2px 4px 20px rgba(0,0,0,0.3);
 }
 
 .hero-subtitle {
@@ -342,27 +413,29 @@ img {
 
 .btn-primary {
     background: var(--color-white);
-    color: var(--color-dark);
+    color: var(--color-purple-deep);
 }
 
 .btn-primary:hover {
-    background: var(--color-gray-light);
+    background: var(--color-accent);
     transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
-    color: var(--color-dark);
+    box-shadow: 0 10px 30px rgba(136, 216, 176, 0.4);
+    color: var(--color-purple-deep);
 }
 
 .btn-secondary {
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.1);
     color: var(--color-white);
-    border: 2px solid rgba(255, 255, 255, 0.3);
+    border: 2px solid rgba(0, 206, 209, 0.5);
+    backdrop-filter: blur(10px);
 }
 
 .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.25);
-    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(0, 206, 209, 0.2);
+    border-color: var(--color-secondary);
     transform: translateY(-2px);
     color: var(--color-white);
+    box-shadow: 0 10px 30px rgba(0, 206, 209, 0.3);
 }
 
 .scroll-indicator {
@@ -403,8 +476,9 @@ img {
 .section-line {
     width: 60px;
     height: 3px;
-    background: var(--color-primary);
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
     margin: 0 auto;
+    border-radius: 2px;
 }
 
 /* About Section */
@@ -439,12 +513,12 @@ img {
 
 .about-image img {
     max-width: 350px;
-    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.1));
+    filter: drop-shadow(0 10px 30px rgba(107, 91, 149, 0.2));
 }
 
 /* Research Section */
 .research {
-    background: var(--color-gray-light);
+    background: linear-gradient(180deg, var(--color-gray-light) 0%, #f0f0f5 100%);
 }
 
 .research-grid {
@@ -460,16 +534,23 @@ img {
     text-align: center;
     box-shadow: var(--shadow-sm);
     transition: var(--transition);
+    border-top: 3px solid transparent;
 }
 
 .research-card:hover {
     transform: translateY(-8px);
     box-shadow: var(--shadow-lg);
+    border-top-color: var(--color-secondary);
 }
 
 .research-icon {
     color: var(--color-primary);
     margin-bottom: 20px;
+    transition: var(--transition);
+}
+
+.research-card:hover .research-icon {
+    color: var(--color-secondary);
 }
 
 .research-card h3 {
@@ -510,7 +591,7 @@ img {
 
 .study-image {
     height: 200px;
-    background: linear-gradient(135deg, var(--color-gray-light) 0%, var(--color-gray) 100%);
+    background: linear-gradient(135deg, #f5f3f9 0%, #e8f4f4 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -540,7 +621,7 @@ img {
 }
 
 .study-card-featured {
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    background: linear-gradient(135deg, var(--color-purple-deep) 0%, var(--color-purple-mid) 50%, var(--color-teal) 100%);
 }
 
 .study-card-featured .study-content {
@@ -560,17 +641,18 @@ img {
     padding: 8px 20px;
     border: 2px solid rgba(255,255,255,0.5);
     border-radius: var(--radius-sm);
+    transition: var(--transition);
 }
 
 .study-link:hover {
     background: rgba(255,255,255,0.2);
-    border-color: var(--color-white);
+    border-color: var(--color-accent);
     color: var(--color-white);
 }
 
 /* Team Section */
 .team {
-    background: var(--color-gray-light);
+    background: linear-gradient(180deg, #f0f0f5 0%, var(--color-gray-light) 100%);
 }
 
 .pi-card {
@@ -593,11 +675,12 @@ img {
     width: 250px;
     height: 250px;
     border-radius: var(--radius-full);
-    background: linear-gradient(135deg, var(--color-gray-light) 0%, var(--color-gray) 100%);
+    background: linear-gradient(135deg, #f5f3f9 0%, #e8f4f4 100%);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-text-light);
+    color: var(--color-primary);
+    border: 4px solid var(--color-gray);
 }
 
 .pi-info h3 {
@@ -617,7 +700,7 @@ img {
 .role-badge {
     display: inline-block;
     padding: 8px 16px;
-    background: var(--color-gray-light);
+    background: linear-gradient(135deg, #f5f3f9 0%, #e8f4f4 100%);
     color: var(--color-text);
     font-size: 0.85rem;
     border-radius: var(--radius-sm);
@@ -644,16 +727,18 @@ img {
 
 .affiliation-card {
     padding: 20px 30px;
-    background: var(--color-gray-light);
+    background: linear-gradient(135deg, #f5f3f9 0%, #e8f4f4 100%);
     border-radius: var(--radius-sm);
     color: var(--color-text);
     font-size: 0.95rem;
     transition: var(--transition);
+    border: 1px solid transparent;
 }
 
 .affiliation-card:hover {
-    background: var(--color-primary);
+    background: linear-gradient(135deg, var(--color-purple-deep) 0%, var(--color-teal) 100%);
     color: var(--color-white);
+    border-color: transparent;
 }
 
 a.affiliation-card:hover {
@@ -663,7 +748,7 @@ a.affiliation-card:hover {
 
 /* Contact Section */
 .contact {
-    background: var(--color-gray-light);
+    background: linear-gradient(180deg, var(--color-gray-light) 0%, #f0f0f5 100%);
 }
 
 .contact-grid {
@@ -689,6 +774,11 @@ a.affiliation-card:hover {
 .contact-card svg {
     color: var(--color-primary);
     margin-bottom: 16px;
+    transition: var(--transition);
+}
+
+.contact-card:hover svg {
+    color: var(--color-secondary);
 }
 
 .contact-card h3 {
@@ -712,7 +802,7 @@ a.affiliation-card:hover {
    Footer
    ============================================ */
 .footer {
-    background: var(--color-dark);
+    background: linear-gradient(135deg, var(--color-purple-deep) 0%, var(--color-dark) 100%);
     color: var(--color-white);
     padding: 60px 0 40px;
 }
@@ -824,8 +914,17 @@ a.affiliation-card:hover {
         padding: 70px 0;
     }
 
-    .circle {
-        transform: scale(0.6);
+    .neuron {
+        transform: scale(0.7);
+    }
+
+    .synapse {
+        opacity: 0.5;
+    }
+
+    .glow {
+        transform: scale(0.5);
+        opacity: 0.2;
     }
 }
 
